@@ -259,7 +259,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Cómo <span class="hl">funciona</span></h2>
-        <p>Nodda Living no depende de un crédito: las 10 familias financian el proyecto entre ellas, con pagos semanales parecidos a una renta, hasta completar su casa.</p>
+        <p>Nodda Living no depende de un crédito: las 10 familias financian el proyecto entre ellas, con pagos semanales, quincenales, mensuales o por año, parecidos a una renta, hasta completar su casa.</p>
       </div>
       <div class="steps">
         <article class="step reveal">
@@ -274,8 +274,8 @@
         </article>
         <article class="step reveal">
           <div class="num">3</div>
-          <h3>Pagos semanales</h3>
-          <p>Cada familia aporta pagos semanales parecidos a una renta, sin banco y sin intereses bancarios. Tu dinero construye tu casa, no la de un arrendador.</p>
+          <h3>Pagos a tu ritmo</h3>
+          <p>Cada familia aporta pagos semanales, quincenales, mensuales o por año, parecidos a una renta, sin banco y sin intereses bancarios. Tu dinero construye tu casa, no la de un arrendador.</p>
         </article>
         <article class="step reveal">
           <div class="num">4</div>
@@ -339,20 +339,22 @@
           <p class="price">$650,000 <small>MXN</small></p>
           <ul>
             <li>Financiamiento interno entre las 10 familias</li>
-            <li>Pagos semanales parecidos a una renta</li>
+            <li>Pagos semanales, quincenales, mensuales o por año</li>
             <li>Sin banco y sin intereses bancarios</li>
             <li>Sin Infonavit: no necesitas historial crediticio</li>
             <li>Estructura legal con fideicomiso antes de captar recursos</li>
           </ul>
         </div>
         <div class="calc reveal">
-          <h3>Calcula tu pago semanal</h3>
-          <p>Mueve el plazo y mira cuánto sería por semana para completar la meta de $650,000 MXN, sin intereses.</p>
+          <h3>Calcula tu pago</h3>
+          <p>Mueve el plazo y mira cuánto pagarías semanal, quincenal, mensual o por año para completar la meta de $650,000 MXN, sin intereses. Tú eliges la frecuencia.</p>
           <label for="plazo">Plazo: <output id="plazo-out" for="plazo">6 años</output></label>
           <input type="range" id="plazo" min="3" max="12" step="1" value="6" aria-describedby="calc-fine" />
           <div class="calc-out">
-            <div class="calc-box"><b id="pago-semanal">$2,083</b><span>por semana (aprox.)</span></div>
-            <div class="calc-box"><b id="pago-mensual">$9,028</b><span>equivalente mensual</span></div>
+            <div class="calc-box"><b id="pago-semanal">$2,083</b><span>pago semanal</span></div>
+            <div class="calc-box"><b id="pago-quincenal">$4,167</b><span>pago quincenal</span></div>
+            <div class="calc-box"><b id="pago-mensual">$9,028</b><span>pago mensual</span></div>
+            <div class="calc-box"><b id="pago-anual">$108,333</b><span>pago por año</span></div>
           </div>
           <p class="fine" id="calc-fine">Ejemplo ilustrativo sobre la meta de $650,000 MXN, sin intereses. El esquema y plazo finales se definen con las familias y quedan por escrito en la estructura legal del proyecto.</p>
         </div>
@@ -372,7 +374,7 @@
         </details>
         <details class="reveal">
           <summary>¿Cuánto cuesta la casa?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="ans">La <strong>meta de precio es $650,000 MXN por casa</strong>, con pagos semanales parecidos a una renta. El precio final se confirma al cerrar el terreno y la cotización por volumen de las 10 casas idénticas.</p>
+          <p class="ans">La <strong>meta de precio es $650,000 MXN por casa</strong>, con pagos semanales, quincenales, mensuales o por año, parecidos a una renta. El precio final se confirma al cerrar el terreno y la cotización por volumen de las 10 casas idénticas.</p>
         </details>
         <details class="reveal">
           <summary>¿Ya puedo apartar mi casa?<span class="plus" aria-hidden="true">+</span></summary>
@@ -426,13 +428,17 @@
   var plazo = document.getElementById('plazo');
   var plazoOut = document.getElementById('plazo-out');
   var semanal = document.getElementById('pago-semanal');
+  var quincenal = document.getElementById('pago-quincenal');
   var mensual = document.getElementById('pago-mensual');
+  var anual = document.getElementById('pago-anual');
   var fmt = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
   function actualizar(){
     var anios = parseInt(plazo.value,10);
     plazoOut.textContent = anios + (anios === 1 ? ' año' : ' años');
     semanal.textContent = fmt.format(META / (anios * 52));
+    quincenal.textContent = fmt.format(META / (anios * 24));
     mensual.textContent = fmt.format(META / (anios * 12));
+    anual.textContent = fmt.format(META / anios);
   }
   plazo.addEventListener('input', actualizar);
   actualizar();
